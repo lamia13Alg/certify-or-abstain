@@ -1,7 +1,7 @@
 # Trust or Refer (certify-or-abstain)
 
 Code for **"Trust or Refer: Label-Free Risk Control for 3D MRI Segmentation at New Hospitals"**
-(Kazi Tani L. F., Kazi Tani M. Y., Hamza Cherif S., submitted to the *Journal of Medical and Biological Engineering*).
+(Kazi Tani L. F., Kazi Tani M. Y., Hamza Cherif S.).
 
 At an unseen hospital, a segmentation model may fail without warning, and standard conformal risk control (CRC)
 can silently exceed its target. This repository implements a **score-weighted, two-sided certify-or-abstain rule**:
