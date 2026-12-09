@@ -68,13 +68,16 @@ def gaussian_true_weights(x: np.ndarray, mu_s: np.ndarray, mu_t: np.ndarray) -> 
     return np.exp(x @ (mu_t - mu_s) - 0.5 * (mu_t @ mu_t - mu_s @ mu_s))
 
 
-def loo_weights(score_source, score_target, C: float = 1.0, clip_prob: float = 1e-3, n_iter: int = 50):
+def loo_weights(score_source, score_target, C: float = 1.0, clip_prob: float = 1e-3, n_iter: int = 50,
+                groups=None):
     """Deterministic leave-one-out cross-fitted weights for a one-dimensional score.
 
     For every patient (source or target), a logistic regression of domain (target = 1) on the
     standardised score is fitted on all OTHER patients (L2 penalty 1/(2C) on the slope, as in
     scikit-learn), and evaluated at that patient. All n fits are solved together by Newton's method.
     Unlike K-fold cross-fitting, the result does not depend on a random fold assignment.
+    If `groups` (one id per source then target patient) is given, every fit leaves out all
+    patients sharing the id, e.g. the copies of a patient drawn several times by a bootstrap.
     Returns (w_source, w_target).
     """
     xs = np.asarray(score_source, float).ravel()
@@ -83,7 +86,11 @@ def loo_weights(score_source, score_target, C: float = 1.0, clip_prob: float = 1
     y = np.r_[np.zeros(len(xs)), np.ones(len(xt))]
     n = len(x)
     z = (x - x.mean()) / (x.std() + 1e-12)
-    M = 1.0 - np.eye(n)                      # row i: training mask of the fit that leaves i out
+    if groups is None:
+        M = 1.0 - np.eye(n)                  # row i: training mask of the fit that leaves i out
+    else:
+        g = np.asarray(groups)
+        M = (g[:, None] != g[None, :]).astype(float)
     a = np.zeros(n)
     b = np.zeros(n)
     lam = 1.0 / C
@@ -107,7 +114,7 @@ def loo_weights(score_source, score_target, C: float = 1.0, clip_prob: float = 1
     prob = 1.0 / (1.0 + np.exp(-(a + b * z)))
     prob = np.clip(prob, clip_prob, 1 - clip_prob)
     # each left-out fit sees n_s or n_s - 1 sources: use the class ratio of its own training set
-    ns = len(xs) - (y == 0)
-    nt = len(xt) - (y == 1)
+    ns = (M * (y == 0)[None, :]).sum(1)
+    nt = (M * (y == 1)[None, :]).sum(1)
     w = (ns / nt) * prob / (1 - prob)
     return w[: len(xs)], w[len(xs):]

@@ -50,7 +50,13 @@ def certify_or_abstain(fnr_cal, fdr_cal, w_cal, w_test, alpha_fnr, alpha_fdr, B=
     env = fdr_envelope(fdr_cal)
     lo = np.asarray(weighted_crc_index(fnr_cal, w_cal, w_test, alpha_fnr, B))
     hi = weighted_crc_upper_index(env, w_cal, w_test, alpha_fdr, B)
-    cert = lo <= hi
+    # the lower admissible set is empty when even the largest mask fails the FNR constraint;
+    # weighted_crc_index then returns the last index, so check it explicitly (refer in that case)
+    w_c = np.asarray(w_cal, float)
+    w_t = np.atleast_1d(np.asarray(w_test, float))
+    den = w_c.sum() + w_t
+    lo_ok = (w_c @ fnr_cal)[lo] / den + B * w_t / den <= alpha_fnr
+    cert = lo_ok & (lo <= hi)
     return lo, cert
 
 

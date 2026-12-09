@@ -1,4 +1,4 @@
-"""Fig. 1 of the JMBE manuscript: the certify-or-abstain pipeline (no title inside the artwork)."""
+"""Fig. 1 of the manuscript: the certify-or-abstain pipeline (no title inside the artwork)."""
 import sys
 
 import matplotlib

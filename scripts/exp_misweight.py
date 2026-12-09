@@ -1,4 +1,4 @@
-"""Synthetic study of weight mis-estimation and of violations of Assumption 1 (Online Resource 2, S6).
+"""Synthetic study of weight mis-estimation and of violations of Assumption 1 (Supplementary Material, S6).
 
 Score U: source N(0, 1), target N(s, 1); true weight w(u) = exp(s u - s^2 / 2).
 Patient hardness h = gamma U + d_h + noise (d_h = 0 in the source); loss L(lambda) = (1 - lambda)^exp(-h),

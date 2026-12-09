@@ -1,12 +1,12 @@
 # Trust or Refer (certify-or-abstain)
 
-Code for **"Trust or Refer: Label-Free Conformal Risk Control for 3D MRI Segmentation at Unseen Hospitals"**
+Code for **"Trust or Refer: Uncertainty-Weighted Conformal Risk Control for 3D MRI Segmentation at Unseen Hospitals"**
 (Kazi Tani L. F., Kazi Tani M. Y., Hamza Cherif S.).
 
 At an unseen hospital, a segmentation model may fail without warning, and standard conformal risk control (CRC)
 can silently exceed its target. This repository implements a **score-weighted, two-sided certify-or-abstain rule**:
 for each patient of a new centre it either returns a 3D mask whose false-negative rate (FNR) and false-discovery
-rate (FDR) are bounded, or refers the patient. It needs no label from the new centre, only its images.
+rate (FDR) are bounded, or refers the patient. It needs no label from the new centre, only its images (the source calibration patients are labeled).
 
 ![Method](figures/Fig1.png)
 
@@ -35,11 +35,18 @@ scripts/
   exp_misweight.py   synthetic study of mis-estimated weights and assumption violations
   exp_gate_synth.py  synthetic comparison with the uncertainty gate
   run_bootstrap.py, run_ef.py, run_conformal.py, exp_synthetic.py
+  run_cmig_review.py choice of the uncertainty score, end-systole at the end-diastolic targets, FDR envelope, timing
+  run_cmig_volume.py relative volume error of certified masks, patient-level (both phases) acceptance
+  run_cmig_extra.py  weight diagnostics (ESS, AUC), clipping, inductive learning curve
+  run_cmig_paired.py same-patient comparison, p_{n+1} ablation, influence of one target patient, centre-level bootstrap
+  run_cmig_review2.py delta over the threshold grid, gate bootstrap under perturbations, envelope size, macro coverage
+  exp_twoloss_synth.py synthetic study with two antagonistic losses (FNR and FDR)
+  run_cmig_mc.py       number of Monte Carlo samples (4-32) and HD95, from notebooks/kaggle_cmig_mc_hd95.ipynb
   fig_jmbe.py, fig_schema.py                   figures of the paper
 notebooks/       Kaggle notebooks (GPU T4) for prostate and M&Ms; *_seeds.ipynb retrain with other seeds
 tests/           unit tests and a GPU-free end-to-end pipeline on fake volumes
 data/prostate_summaries/   per-patient summaries of the prostate folds (no image, no mask)
-results/         tables behind the paper and its Online Resources (see below)
+results/         tables behind the paper and its Supplementary Material (see below)
 figures/         Fig. 1-3 of the paper
 ```
 
@@ -49,13 +56,13 @@ Dice and volume are recomputed exactly at every threshold, so all conformal anal
 ## Quick start (CPU)
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt     # versions used for the CPU analyses: environment.txt
 PYTHONPATH=src pytest -q tests                      # 12 tests
 # reproduce the prostate rows of Tables 2 and 4 from the released summaries
 python scripts/run_baselines.py --runs "data/prostate_summaries/strong/*" --B 1000 --out check_prostate.csv
 # risk among certified patients, one-sided bounds, sample-split weights, assumption check (prostate)
 python scripts/run_revision.py --runs "data/prostate_summaries/strong/*" --tag P --out check_revision
-# synthetic study of mis-estimated weights (Online Resource 2, S6)
+# synthetic study of mis-estimated weights (Supplementary Material, S6)
 python scripts/exp_misweight.py --reps 400 --out check_misweight
 ```
 
@@ -66,14 +73,32 @@ All main results use leave-one-out cross-fitted weights (`scrc.weights.loo_weigh
 
 | Result in the paper | File in `results/v5/` | Script |
 | --- | --- | --- |
-| Table 2, Fig. 2 (prostate) | `rev_P.csv`, `rev_Pbase.csv` (`fig_P.csv`, `fig_Pbase.csv`: same rows, figure format) | `run_revision.py`, `fig_jmbe.py` |
+| Tables 2-4, Figs. 2-3 (copy-aware bootstrap, used in the article) | `../cmig/boot_copy/rev_*.csv`, `fig_*.csv` | `run_revision.py --copy_aware --B 1000`, `fig_jmbe.py` |
+| Table 6 (six scores on the same resamples) | `../cmig/boot_copy/scores_main_*.csv`, `scores_main_summary.csv` | `run_cmig_scores_main.py` |
+| Table S9, S10 | `../cmig/boot_copy/es_same_targets.csv`, `scores.csv` | `run_cmig_review.py` |
+| Table S13 (single-copy vs copy-aware) | `../cmig/bootstrap_copy_aware_main.csv` | from `v5/rev_*.csv` and `../cmig/boot_copy/rev_*.csv` |
+| Earlier single-copy bootstrap, Table 2, Fig. 2 (prostate) | `rev_P.csv`, `rev_Pbase.csv` (`fig_P.csv`, `fig_Pbase.csv`: same rows, figure format) | `run_revision.py`, `fig_jmbe.py` |
 | Table 3, Fig. 3 (cardiac) | `rev_ED.csv`, `rev_ES.csv` (`fig_ED.csv`, `fig_ES.csv`) | `run_revision.py`, `fig_jmbe.py` |
 | Table 4 (abstention rules) | `rev_*.csv` (standard, ours, sample-split, gates), `bl_*.csv` (shift detector) | `run_revision.py`, `run_baselines.py` |
 | Table 5 (leave-one-out, 5-fold, sample-split) | `split.csv` | `run_revision2.py --what split` |
-| Section 3.4; Online Resource 2 S2, S3, S8 | `rev_*.csv`, `rev3.csv`, `ncal.csv`, `csel.csv` | `run_revision.py`, `run_revision3.py`, `run_revision2.py --what ncal`, `run_csel.py` |
+| Section 3.5; Supplementary Material S2, S3, S8 | `rev_*.csv`, `rev3.csv`, `ncal.csv`, `csel.csv` | `run_revision.py`, `run_revision3.py`, `run_revision2.py --what ncal`, `run_csel.py` |
 | Referral decomposition, label-free $C$ (Table S8) | `decompose.csv`, `csel.csv` | `run_decompose.py`, `run_csel.py` |
 | Equal-coverage comparison, Fig. S1 | `matched_boot.csv`, `gate_curve_pooled.csv`, `sweep_*.csv` | `run_matched.py`, `run_revision.py` |
 | Ejection fraction, Table S3 | `ef/ef_intervals.csv` | `run_ef.py` |
+| Choice of the score (Table 6, Table S10) | `../cmig/boot_copy/scores.csv`, `../cmig/boot_copy/scores_summary.csv` | `run_cmig_review.py --what scores` |
+| End-systole at (0.15, 0.25) (Table S9) | `../cmig/boot_copy/es_same_targets.csv` | `run_cmig_review.py --what es` |
+| FDR envelope vs raw FDR, timing | `../cmig/fdr_envelope.csv`, `../cmig/timing.csv` | `run_cmig_review.py --what env`, `--what time` |
+| Inductive learning curve, clipping, weight diagnostics (ESS, AUC) | `../cmig/inductive_curve.csv`, `../cmig/clip_sensitivity.csv`, `../cmig/weight_diagnostics.csv` | `run_cmig_extra.py` |
+| Same patients, term $p_{n+1}$, influence, centre-level bootstrap (Table S11) | `../cmig/paired_same_patients.csv` (Table 7), `../cmig/pn1_ablation.csv`, `../cmig/influence_drop_one.csv`, `../cmig/centre_bootstrap.csv` | `run_cmig_paired.py` |
+| Controlled perturbations (Table 8, Table S14) | `../cmig/perturb/` | `notebooks/kaggle_cmig_perturb_fig.ipynb` (GPU), then `run_cmig_perturb.py` |
+| Fig. 5 (real cases) | - | `fig_cmig_cases.py` |
+| Gate bootstrap under perturbations (Table S15) | `../cmig/review2/perturb_gate_*.csv` | `run_cmig_review2.py --what gateboot`, `--what gatemean` |
+| MC samples and HD95 (Tables S18-S19) | `../cmig/mc/*.csv` | `run_cmig_mc.py` (GPU outputs from `notebooks/kaggle_cmig_mc_hd95.ipynb`) |
+| Two-loss simulation (Table S16) | `../cmig/review2/twoloss_synth.csv` | `exp_twoloss_synth.py` |
+| $\hat\delta$ over the threshold grid (Table S17) | `../cmig/review2/delta_grid.csv` | `run_cmig_review2.py --what delta` |
+| Sentinel, envelope size, macro coverage, targets needed | `../cmig/review2/{sentinel,envelope_gap,macro_coverage,targets_needed}.csv` | `run_cmig_review2.py --what extras` |
+| Explicit empty-set check (no decision changed) | `../cmig/review2/empty_lower_check.csv` | `run_cmig_review2.py --what check` |
+| Volume error, patient-level acceptance | `../cmig/volume_error.csv`, `../cmig/cardiac_patient_level.csv` | `run_cmig_volume.py` |
 | Simulations, Tables S4 and S5 | `misweight/misweight.csv`, `gate_synth/gate_synth.csv` | `exp_misweight.py`, `exp_gate_synth.py` |
 
 All files hold per-centre or pooled statistics only.

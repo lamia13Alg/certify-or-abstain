@@ -1,0 +1,7 @@
+python 3.13.18
+platform Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39
+numpy 2.5.3
+scipy 1.18.1
+sklearn 1.9.1
+pandas 3.0.5
+# GPU stage (Kaggle notebooks): see notebooks/*.ipynb, which print the numpy and torch versions used

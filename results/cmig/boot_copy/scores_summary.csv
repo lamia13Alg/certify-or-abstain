@@ -1,0 +1,13 @@
+score,method,sig,ub_ok,pt_above,cert,pcert,pref
+boundary_ratio,ours,0,5,5,0.905,0.491,2
+boundary_ratio,standard,2,4,10,1.0,1.0,0
+entropy_pred,ours,1,6,4,0.889,0.397,3
+entropy_pred,standard,2,4,10,1.0,1.0,0
+entropy_soft,ours,1,7,5,0.9,0.474,3
+entropy_soft,standard,2,4,10,1.0,1.0,0
+one_minus_max_prob,ours,2,3,11,0.966,0.905,0
+one_minus_max_prob,standard,2,4,10,1.0,1.0,0
+std_pred,ours,0,7,6,0.905,0.474,3
+std_pred,standard,2,4,10,1.0,1.0,0
+vol_cv,ours,0,4,7,0.963,0.767,1
+vol_cv,standard,2,4,10,1.0,1.0,0

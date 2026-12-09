@@ -1,4 +1,4 @@
-"""JMBE figures (no titles inside the artwork, Liberation Sans ~ Arial, 174 mm wide, hatching
+"""Figures of the manuscript (no titles inside the artwork, Liberation Sans ~ Arial, 174 mm wide, hatching
 in addition to colour). Two columns of panels, rows = joint FNR, joint FDR, fraction certified.
 Input: run_baselines.py csv files (standard and score-weighted rows, bootstrap 95% intervals).
 

@@ -84,11 +84,12 @@ def delta(L05, x, cal, tst):
     return float(np.mean(L05[tst] - (beta[0] + beta[1] * x[tst, 0])))
 
 
-def one_run(F, FD, x, val, cal, tst, af, ad, C, rng, qs, seed=None):
+def one_run(F, FD, x, val, cal, tst, af, ad, C, rng, qs, seed=None, copy_aware=False):
     out = {}
     one_c, one_t = np.ones(len(cal)), np.ones(len(tst))
     out["standard"] = metrics(F, FD, tst, *certify(F, FD, cal, tst, one_c, one_t, af, ad))
-    wc, wt = weights.loo_weights(x[cal, 0], x[tst, 0], C=C)
+    # copy_aware: in a bootstrap resample, each leave-one-out fit leaves out every copy of a patient
+    wc, wt = weights.loo_weights(x[cal, 0], x[tst, 0], C=C, groups=np.r_[cal, tst] if copy_aware else None)
     out["ours"] = metrics(F, FD, tst, *certify(F, FD, cal, tst, wc, wt, af, ad))
     out["ours-split"] = metrics(F, FD, tst, *ours_split(F, FD, x, val, cal, tst, af, ad, C, rng))
     for q in qs:
@@ -108,6 +109,8 @@ def main():
     ap.add_argument("--C_score", type=float, default=1.0)
     ap.add_argument("--n_settings", type=int, default=16, help="for the Bonferroni bound")
     ap.add_argument("--tag", required=True)
+    ap.add_argument("--copy_aware", action="store_true",
+                    help="bootstrap: leave-one-out weight fits leave out all copies of a resampled patient")
     ap.add_argument("--out", default="results/revision")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
@@ -136,7 +139,7 @@ def main():
         boot = {k: [] for k in point}
         for b in range(a.B):
             cb, tb, vb = rng.choice(cal, len(cal)), rng.choice(tst, len(tst)), rng.choice(val, len(val))
-            res = one_run(F, FD, x, vb, cb, tb, a.alpha_fnr, a.alpha_fdr, a.C_score, rng, qs)
+            res = one_run(F, FD, x, vb, cb, tb, a.alpha_fnr, a.alpha_fdr, a.C_score, rng, qs, copy_aware=a.copy_aware)
             for k, v in res.items():
                 boot[k].append(v)
         lev = 1 - 0.05 / a.n_settings

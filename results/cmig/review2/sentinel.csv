@@ -1,0 +1,17 @@
+tag,site,n_cal_sentinel,n_test_sentinel,n_cal,n_test
+P,BIDMC,0,0,32,12
+P,BMC,0,0,27,30
+P,HK,0,0,32,12
+P,I2CVB,0,0,30,19
+P,RUNMC,0,0,27,30
+P,UCL,0,0,32,13
+ED,C1,0,0,64,93
+ED,C2,0,0,71,69
+ED,C3,0,0,77,49
+ED,C4,0,0,77,49
+ED,C5,0,0,79,46
+ES,C1,0,0,64,93
+ES,C2,0,0,71,69
+ES,C3,0,0,77,49
+ES,C4,0,0,77,49
+ES,C5,0,0,79,46

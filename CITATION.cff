@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Trust or Refer: label-free risk control for 3D MRI segmentation at new hospitals (code)"
-version: 1.0.0
-date-released: 2026-11-20
+title: "Trust or Refer: uncertainty-weighted conformal risk control for 3D MRI segmentation at unseen hospitals (code)"
+version: 1.1.0
+date-released: 2026-12-08
 license: MIT
 authors:
   - family-names: "Kazi Tani"

@@ -1,4 +1,4 @@
-"""Synthetic comparison of our rule with the uncertainty gate (Online Resource 2, S7).
+"""Synthetic comparison of our rule with the uncertainty gate (Supplementary Material, S7).
 
 Loss curve L(lambda) = (1 - lambda) ** exp(-h): a power of (1 - lambda), hence in [0, 1] and
 non-increasing in lambda, for any real hardness h.

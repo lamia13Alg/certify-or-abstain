@@ -1,0 +1,11 @@
+site,method,n_patients,both_certified
+C1,ours,93,0.8924731182795699
+C1,standard,93,1.0
+C2,ours,69,1.0
+C2,standard,69,1.0
+C3,ours,49,1.0
+C3,standard,49,1.0
+C4,ours,49,1.0
+C4,standard,49,1.0
+C5,ours,46,0.9782608695652174
+C5,standard,46,1.0
