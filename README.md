@@ -1,7 +1,7 @@
 # Trust or Refer (certify-or-abstain)
 
-Code for **"Trust or Refer: Uncertainty-Weighted Conformal Risk Control for 3D MRI Segmentation at Unseen Hospitals"**
-(Kazi Tani L. F., Kazi Tani M. Y., Hamza Cherif S.).
+Code for **"Knowing When Not to Trust the Machine: Quality Control of Automated MRI Segmentation Across Scanners and Hospitals"**
+(Kazi Tani L. F., Hamza Cherif S., Kazi Tani M. Y. ).
 
 At an unseen hospital, a segmentation model may fail without warning, and standard conformal risk control (CRC)
 can silently exceed its target. This repository implements a **score-weighted, two-sided certify-or-abstain rule**:
