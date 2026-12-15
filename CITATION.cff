@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Trust or Refer: uncertainty-weighted conformal risk control for 3D MRI segmentation at unseen hospitals (code)"
+title: "Knowing When Not to Trust the Machine: Quality Control of Automated MRI Segmentation Across Scanners and Hospitals"
 version: 1.1.0
 date-released: 2026-12-08
 license: MIT
@@ -8,9 +8,9 @@ authors:
   - family-names: "Kazi Tani"
     given-names: "Lamia Fatiha"
     affiliation: "Biomedical Engineering Department, Abou Bekr Belkaid University, Tlemcen, Algeria"
-  - family-names: "Kazi Tani"
-    given-names: "Mohammed Yassine"
-    affiliation: "École Supérieure en Informatique, Sidi Bel Abbès, Algeria"
   - family-names: "Hamza Cherif"
     given-names: "Souaad"
     affiliation: "Biomedical Engineering Department, Abou Bekr Belkaid University, Tlemcen, Algeria"
+ - family-names: "Kazi Tani"
+    given-names: "Mohammed Yassine"
+    affiliation: "École Supérieure en Informatique, Sidi Bel Abbès, Algeria"
