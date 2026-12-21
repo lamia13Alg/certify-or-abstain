@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Knowing When Not to Trust the Machine: Quality Control of Automated MRI Segmentation Across Scanners and Hospitals"
+title: "Will It Hold at a New Scanner? Quality Assurance of Deep MRI Segmentation with Explicit Error Targets and No New-Site Labels"
 version: 1.1.0
 date-released: 2026-12-08
 license: MIT
