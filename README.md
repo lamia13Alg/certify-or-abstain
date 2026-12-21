@@ -1,6 +1,6 @@
 # Trust or Refer (certify-or-abstain)
 
-Code for **"Knowing When Not to Trust the Machine: Quality Control of Automated MRI Segmentation Across Scanners and Hospitals"**
+Code for **"Will It Hold at a New Scanner? Quality Assurance of Deep MRI Segmentation with Explicit Error Targets and No New-Site Labels"**
 (Kazi Tani L. F., Hamza Cherif S., Kazi Tani M. Y. ).
 
 At an unseen hospital, a segmentation model may fail without warning, and standard conformal risk control (CRC)
