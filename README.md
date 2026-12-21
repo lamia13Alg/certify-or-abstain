@@ -1,12 +1,16 @@
-# Trust or Refer (certify-or-abstain)
+# Will It Hold at a New Scanner? (accept-or-refer, code name certify-or-abstain)
 
-Code for **"Trust or Refer: Uncertainty-Weighted Conformal Risk Control for 3D MRI Segmentation at Unseen Hospitals"**
-(Kazi Tani L. F., Kazi Tani M. Y., Hamza Cherif S.).
+Code for **"Will It Hold at a New Scanner? Quality Assurance of Deep MRI Segmentation with Explicit Error Targets and No New-Site Labels"**
+(Kazi Tani L. F., Hamza Cherif S., Kazi Tani M. Y.), submitted to *Magnetic Resonance Materials in Physics, Biology and Medicine (MAGMA)*.
+Releases v1.0 and v1.1 used the earlier working title "Trust or Refer: Uncertainty-Weighted Conformal Risk Control
+for 3D MRI Segmentation at Unseen Hospitals".
 
 At an unseen hospital, a segmentation model may fail without warning, and standard conformal risk control (CRC)
-can silently exceed its target. This repository implements a **score-weighted, two-sided certify-or-abstain rule**:
-for each patient of a new centre it either returns a 3D mask whose false-negative rate (FNR) and false-discovery
-rate (FDR) are bounded, or refers the patient. It needs no label from the new centre, only its images (the source calibration patients are labeled).
+can silently exceed its target. This repository implements a **score-weighted, two-sided accept-or-refer rule**
+(called *certify-or-abstain* in the code): for each patient of a new centre it either accepts a 3D mask selected against
+explicit false-negative rate (FNR) and false-discovery rate (FDR) targets, or refers the patient. It needs no label from
+the new centre, only a batch of its images (the source calibration patients are labeled). The finite-sample guarantee holds
+for the oracle rule with true weights; the leave-one-out implementation used in the paper is evaluated empirically.
 
 ![Method](figures/Fig1.png)
 
@@ -137,7 +141,7 @@ python scripts/run_decompose.py --mnms runs_mnms --out results/v5
 
 ## Citation
 
-If you use this code, please cite the paper (reference to be completed on publication) and the archived release
+If you use this code, please cite the paper "Will It Hold at a New Scanner? Quality Assurance of Deep MRI Segmentation with Explicit Error Targets and No New-Site Labels" (reference to be completed on publication) and the archived release
 (DOI on Zenodo, see `CITATION.cff`).
 
 ## Licence
