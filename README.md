@@ -1,7 +1,7 @@
 # Trust or Refer (certify-or-abstain)
 
-Code for **"Will It Hold at a New Scanner? Quality Assurance of Deep MRI Segmentation with Explicit Error Targets and No New-Site Labels"**
-(Kazi Tani L. F., Hamza Cherif S., Kazi Tani M. Y. ).
+Code for **"Trust or Refer: Uncertainty-Weighted Conformal Risk Control for 3D MRI Segmentation at Unseen Hospitals"**
+(Kazi Tani L. F., Kazi Tani M. Y., Hamza Cherif S.).
 
 At an unseen hospital, a segmentation model may fail without warning, and standard conformal risk control (CRC)
 can silently exceed its target. This repository implements a **score-weighted, two-sided certify-or-abstain rule**:
@@ -101,7 +101,9 @@ All main results use leave-one-out cross-fitted weights (`scrc.weights.loo_weigh
 | Volume error, patient-level acceptance | `../cmig/volume_error.csv`, `../cmig/cardiac_patient_level.csv` | `run_cmig_volume.py` |
 | Simulations, Tables S4 and S5 | `misweight/misweight.csv`, `gate_synth/gate_synth.csv` | `exp_misweight.py`, `exp_gate_synth.py` |
 
-All files hold per-centre or pooled statistics only.
+| MAGMA version: Bland-Altman (Fig. 6), volume check (S18, S19d), target audit with variability, ESS check and gate-then-rule hybrid (S19a-b), cardiac target sweep vs EF error and strict end-systole targets (S19c), UCL failure analysis, out-of-mask score, Monte Carlo spread of the EF | `../magma/*.csv` | `run_magma_review.py --prostate data/prostate_summaries/strong --mnms <mnms summaries> --out results/magma` |
+
+All files hold per-centre or pooled statistics only. Terminology: the manuscript calls *accepted* what the code calls *certified* (`certify-or-abstain` = accept-or-refer).
 
 `scripts/check_independent.py` re-implements standard CRC and the leave-one-out rule from their definitions
 (scikit-learn only) and reproduces `rev_*.csv` to within 1e-4 in all 16 settings.

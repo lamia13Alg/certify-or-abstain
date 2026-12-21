@@ -1,16 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Will It Hold at a New Scanner? Quality Assurance of Deep MRI Segmentation with Explicit Error Targets and No New-Site Labels"
-version: 1.1.0
+title: "Will It Hold at a New Scanner? Quality assurance of deep MRI segmentation with explicit error targets and no new-site labels (code)"
+version: 1.2.0
 date-released: 2026-12-08
 license: MIT
 authors:
   - family-names: "Kazi Tani"
     given-names: "Lamia Fatiha"
     affiliation: "Biomedical Engineering Department, Abou Bekr Belkaid University, Tlemcen, Algeria"
+  - family-names: "Kazi Tani"
+    given-names: "Mohammed Yassine"
+    affiliation: "École Supérieure en Informatique, Sidi Bel Abbès, Algeria"
   - family-names: "Hamza Cherif"
     given-names: "Souaad"
     affiliation: "Biomedical Engineering Department, Abou Bekr Belkaid University, Tlemcen, Algeria"
- - family-names: "Kazi Tani"
-    given-names: "Mohammed Yassine"
-    affiliation: "École Supérieure en Informatique, Sidi Bel Abbès, Algeria"
